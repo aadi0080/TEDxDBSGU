@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#370D0D"/>
+      <stop offset="0.38" stop-color="#2B0A0A"/>
+      <stop offset="1" stop-color="#0E0100"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#EB0028" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#862424" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#0E0100" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8192C" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#E8192C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5E6D8" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#A18C84" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#EB0028" stop-opacity="0.22"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="800" cy="430" rx="700" ry="520" fill="url(#glow)" filter="url(#soft)"/>
+
+  <g opacity="0.9">
+    <path d="M520 -40 L760 1000 L1010 1000 L700 -40 Z" fill="url(#beam)" opacity="0.36"/>
+    <path d="M1040 -40 L900 1000 L1130 1000 L1330 -40 Z" fill="url(#beam)" opacity="0.24"/>
+    <path d="M180 -40 L500 1000 L620 1000 L400 -40 Z" fill="url(#beam)" opacity="0.14"/>
+  </g>
+
+  <g fill="none" stroke="url(#ring)">
+    <ellipse cx="800" cy="640" rx="470" ry="110" stroke-width="2"/>
+    <ellipse cx="800" cy="640" rx="340" ry="78" stroke-width="1.5"/>
+    <ellipse cx="800" cy="640" rx="210" ry="46" stroke-width="1"/>
+    <circle cx="800" cy="390" r="230" stroke-width="1.5" opacity="0.5"/>
+  </g>
+
+  <g fill="#0E0100" opacity="0.82">
+    <path d="M690 640 q0-95 42-118 q-9-40 27-46 q38-6 39 41 q40 24 42 123 Z"/>
+    <path d="M560 650 q4-88 38-108 q-6-36 25-40 q34-4 33 37 q34 26 35 111 Z"/>
+    <path d="M900 650 q2-84 36-104 q-6-35 24-39 q33-4 32 36 q33 25 34 107 Z"/>
+  </g>
+
+  <g fill="#E8192C" opacity="0.55">
+    <circle cx="800" cy="150" r="4"/>
+    <circle cx="1180" cy="290" r="3"/>
+    <circle cx="420" cy="220" r="3"/>
+    <circle cx="1330" cy="520" r="2"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.35"/>
+  <rect width="1600" height="1000" fill="none" stroke="#862424" stroke-opacity="0.22" stroke-width="2"/>
+</svg>
